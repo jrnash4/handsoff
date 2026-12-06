@@ -58,7 +58,14 @@ h1{font-size:clamp(2.6rem,6.2vw,4.6rem);font-weight:800}
 .pad button:first-child{grid-column:span 2}
 .pad small{display:block;font-size:.8125rem;line-height:1.25;opacity:.75}
 .install{text-align:left;max-width:56ch;margin:36px auto 0;padding:22px 22px 22px 44px;background:var(--surface);border-radius:18px;color:var(--muted)}
-.install li+li{margin-top:10px}
+.install li+li{margin-top:14px}
+.install li::marker{color:var(--ink);font-weight:600}
+.ih{margin-top:56px}
+.dl .install{margin-top:24px}
+.help{text-align:left;max-width:56ch;margin:20px auto 0}
+.help details{border-bottom:1px solid var(--line);padding:12px 4px}
+.help summary{cursor:pointer;font-weight:600}
+.help p{margin-top:8px}
 .install b{color:var(--ink)}
 .soon{font-weight:600;color:var(--ink)}
 section{padding:72px 0;border-top:1px solid var(--line)}
@@ -126,12 +133,24 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem;display:flex;justi
   <h2>Try it on your desk.</h2>
   <p>Free for Macs with Apple silicon (M1 or later) on macOS 14.5 or newer.</p>
   <div class="cta"><a class="btn" href="https://github.com/jrnash4/handsoff/releases/latest/download/Handsoff-mac.zip">Download for Mac (120 MB)</a><a class="btn alt" href="try.html">Try it first</a></div>
+  <h3 class="ih">How to install it</h3>
+  <p>It takes about two minutes.</p>
   <ol class="install">
-    <li>Open the zip and drag <b>Handsoff</b> into your Applications folder.</li>
-    <li>Open it. macOS will block it the first time, because the app is not registered with Apple.</li>
-    <li>If you trust it, go to <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li>
-    <li>Allow the <b>Camera</b>, and turn on Handsoff under <b>Accessibility</b>. Then quit Handsoff from the menu bar and open it again.</li>
+    <li><b>Download and unzip.</b> Click the download button above. If you see a zip file in Downloads, double-click it to get the Handsoff app.</li>
+    <li><b>Move it to Applications.</b> In Finder, drag Handsoff from Downloads to your Applications folder. Don't skip this, or its permissions won't work.</li>
+    <li><b>Open it once.</b> Double-click Handsoff in Applications. macOS will say it was not opened. Click <b>Done</b>, not Move to Trash.</li>
+    <li><b>Tell macOS it's OK.</b> Open <b>System Settings → Privacy &amp; Security</b>, scroll down to Security and click <b>Open Anyway</b> next to Handsoff. Confirm with your password or Touch ID.</li>
+    <li><b>Allow the camera.</b> Click <b>Allow</b> when macOS asks.</li>
+    <li><b>Let it control your music.</b> Click <b>Open Settings</b> in the Handsoff message, then turn on the switch next to Handsoff.</li>
+    <li><b>Try it.</b> Play some music and point up. The volume should rise.</li>
   </ol>
+  <div class="help">
+    <details><summary>Why does macOS warn me?</summary><p>macOS warns about apps that haven't been checked by Apple, which needs a paid developer account. Handsoff doesn't have one yet. Only continue if you trust where you got it.</p></details>
+    <details><summary>I opened it, but nothing appeared</summary><p>Handsoff has no window. Look for the small hand icon in the menu bar at the top right of your screen.</p></details>
+    <details><summary>My music doesn't respond</summary><p>Click the hand icon. If you see "Finish setup: allow Accessibility", choose it and turn on the switch. Then quit Handsoff from the same menu and open it again.</p></details>
+    <details><summary>It doesn't see my hand</summary><p>Click the hand icon, check that "Gesture control on" is ticked, then choose "Custom gestures..." to see what the camera sees. More light helps, and so does sitting a few feet away.</p></details>
+    <details><summary>How do I update it?</summary><p>Quit Handsoff from the hand icon, download the new version and replace the old one in Applications. macOS will ask you to approve it and allow Accessibility again.</p></details>
+  </div>
 </section>
 
 <footer><span>© 2026 Handsoff</span><span>Made for people with full hands and empty couches.</span></footer>
