@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Handsoff – control your media with your hands</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ECEAF5; --surface:#FFFFFF; --ink:#241846; --muted:#5B5578; --line:#CFCBE3;
+  --accent:#0E7C7B; --accent-ink:#FFFFFF; --pop:#FFC857; --screen:#241846; --screen-ink:#F4F2FF;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#17112B; --surface:#241C42; --ink:#F1EEFF; --muted:#B3ACD1; --line:#3A3066;
+    --accent:#3FD0CC; --accent-ink:#10202A; --pop:#FFC857; --screen:#0F0A20; --screen-ink:#F4F2FF; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17112B; --surface:#241C42; --ink:#F1EEFF; --muted:#B3ACD1; --line:#3A3066;
+  --accent:#3FD0CC; --accent-ink:#10202A; --pop:#FFC857; --screen:#0F0A20; --screen-ink:#F4F2FF; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{font:800 1.5rem "Bricolage Grotesque",sans-serif;text-decoration:none}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:600;padding:.8em 1.4em;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:40px 0 88px}
+h1{font-size:clamp(2.6rem,6.2vw,4.6rem);font-weight:800}
+.lead{max-width:34ch;color:var(--muted);font-size:1.2rem;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.demo{background:var(--screen);color:var(--screen-ink);border-radius:28px;padding:20px;box-shadow:0 30px 60px -30px rgba(36,24,70,.6)}
+.cam{position:relative;aspect-ratio:4/3;border-radius:16px;background:radial-gradient(circle at 50% 40%,#3b2d73,#150e2d);display:grid;place-items:center;overflow:hidden}
+.hand{font-size:clamp(4rem,12vw,7rem);transition:transform .25s}
+.hand.pop{transform:scale(1.15) rotate(-6deg)}
+.tag{position:absolute;left:12px;top:12px;font-size:.8rem;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px}
+.tag::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF6B6B;margin-right:6px}
+.player{display:flex;align-items:center;gap:14px;margin:16px 4px 8px}
+.art{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--pop),#FF7AA8);flex:none}
+.meta{flex:1;min-width:0}
+.meta b{display:block;font-weight:600}
+.meta span{font-size:.85rem;opacity:.7}
+.bar{height:6px;background:rgba(255,255,255,.18);border-radius:6px;margin:0 4px 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:34%;background:var(--pop);border-radius:6px}
+.state{font-weight:600;min-width:4.5em;text-align:right}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.pad button{background:rgba(255,255,255,.1);color:inherit;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 6px;font:inherit;font-size:.85rem;cursor:pointer}
+.pad button span{display:block;font-size:1.5rem}
+.pad button[aria-pressed="true"]{background:var(--pop);color:#241846;border-color:var(--pop)}
+.pad button:first-child{grid-column:span 2}
+.pad small{display:block;font-size:.8125rem;line-height:1.25;opacity:.75}
+.install{text-align:left;max-width:56ch;margin:36px auto 0;padding:22px 22px 22px 44px;background:var(--surface);border-radius:18px;color:var(--muted)}
+.install li+li{margin-top:10px}
+.install b{color:var(--ink)}
+.soon{font-weight:600;color:var(--ink)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(2rem,4vw,2.9rem);font-weight:700;max-width:18ch}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pop);color:#241846;font:800 1.1rem "Bricolage Grotesque",sans-serif;margin-bottom:14px}
+h3{font-size:1.3rem;margin-bottom:6px;font-weight:700}
+p{margin:0;color:var(--muted);max-width:52ch}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.facts{display:grid;gap:20px}
+.facts div{background:var(--surface);padding:20px 22px;border-radius:18px}
+.dl{text-align:center}
+.dl h2,.dl p{margin-left:auto;margin-right:auto}
+.dl .cta{justify-content:center;margin-top:28px}
+footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:820px){.hero,.split,.steps{grid-template-columns:1fr}.hero{padding-bottom:56px}}
+@media (prefers-reduced-motion:reduce){.hand{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="#top">Handsoff</a><a class="btn alt" href="#download">Download</a></nav>
+
+<header class="hero" id="top">
+  <div>
+    <h1>Pause the movie with two fingers.</h1>
+    <p class="lead">Handsoff watches through your webcam and turns hand gestures into play, pause, skip and volume. Works with whatever is already playing.</p>
+    <div class="cta"><a class="btn" href="#download">Get Handsoff for free</a><a class="btn alt" href="try.html">Try it in your browser</a></div>
+  </div>
+  <div class="demo" aria-label="Interactive demo">
+    <div class="cam"><span class="tag">Camera on</span><div class="hand" id="hand" aria-hidden="true">✌️</div></div>
+    <div class="player">
+      <div class="art"></div>
+      <div class="meta"><b>Late Night Drive</b><span id="note">Tap a gesture to try it</span></div>
+      <div class="state" id="state">Playing</div>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="pad" id="pad" role="group" aria-label="Gestures"></div>
+  </div>
+</header>
+
+<section id="how">
+  <h2>Set up once. Then stop touching things.</h2>
+  <ol class="steps">
+    <li><h3>Install and allow access</h3><p>Handsoff runs in your menu bar. Allow the camera so it can see your hand, and Accessibility so it can press the media keys.</p></li>
+    <li><h3>Raise a hand</h3><p>Hold it in front of the camera. Handsoff recognises the pose in a fraction of a second.</p></li>
+    <li><h3>Your media responds</h3><p>Handsoff sends the same play, pause and volume commands as your keyboard media keys.</p></li>
+  </ol>
+</section>
+
+<section>
+  <div class="split">
+    <h2>Your camera feed never leaves your computer.</h2>
+    <div class="facts">
+      <div><h3>Processed on your device</h3><p>Hand detection runs locally. No video is recorded, saved or uploaded.</p></div>
+      <div><h3>Make your own gestures</h3><p>Record any hand pose, name it and choose what it does. You can change the built-in gestures too.</p></div>
+      <div><h3>Works with your apps</h3><p>Spotify, YouTube, Netflix, VLC and anything else that responds to media keys.</p></div>
+      <div><h3>Off when you want it off</h3><p>The camera stays on while gesture control is on. Switch it off from the menu bar and the camera turns off too.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dl" id="download">
+  <h2>Try it on your desk.</h2>
+  <p>Free for Macs with Apple silicon (M1 or later) on macOS 14.5 or newer.</p>
+  <div class="cta"><a class="btn" href="https://github.com/jrnash4/handsoff/releases/latest/download/Handsoff-mac.zip">Download for Mac (120 MB)</a><a class="btn alt" href="try.html">Try it first</a></div>
+  <ol class="install">
+    <li>Open the zip and drag <b>Handsoff</b> into your Applications folder.</li>
+    <li>Open it. macOS will block it the first time, because the app is not registered with Apple.</li>
+    <li>If you trust it, go to <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li>
+    <li>Allow the <b>Camera</b>, and turn on Handsoff under <b>Accessibility</b>. Then quit Handsoff from the menu bar and open it again.</li>
+  </ol>
+</section>
+
+<footer><span>© 2026 Handsoff</span><span>Made for people with full hands and empty couches.</span></footer>
+</div>
+
+<script>
+(function(){
+  var G=[
+    {e:"✌️",n:"Play / pause",s:"Playing",t:"Two fingers up"},
+    {e:"👉",n:"Next",s:"Next track",t:"Two fingers right"},
+    {e:"👈",n:"Previous",s:"Previous",t:"Two fingers left"},
+    {e:"☝️",n:"Volume up",s:"Volume +",t:"Finger pointing up"},
+    {e:"👇",n:"Volume down",s:"Volume −",t:"Finger pointing down"}
+  ];
+  var pad=document.getElementById("pad"),hand=document.getElementById("hand"),
+      state=document.getElementById("state"),note=document.getElementById("note"),
+      prog=document.getElementById("prog"),btns=[],pct=34,playing=false;
+  G.forEach(function(g,i){
+    var b=document.createElement("button");
+    b.type="button";b.setAttribute("aria-pressed",i===0?"true":"false");
+    b.innerHTML="<span>"+g.e+"</span>"+g.n+"<small>"+g.t+"</small>";
+    b.addEventListener("click",function(){pick(i)});
+    pad.appendChild(b);btns.push(b);
+  });
+  function pick(i){
+    var g=G[i];
+    btns.forEach(function(b,j){b.setAttribute("aria-pressed",j===i?"true":"false")});
+    hand.textContent=g.e;hand.classList.add("pop");
+    setTimeout(function(){hand.classList.remove("pop")},250);
+    if(i===0){playing=!playing}
+    state.textContent=i===0?(playing?"Playing":"Paused"):g.s;note.textContent="Detected: "+g.t.toLowerCase();
+    if(i===1){pct=Math.min(95,pct+30)}else if(i===2){pct=Math.max(5,pct-30)}
+    prog.style.width=pct+"%";
+  }
+  pick(0);note.textContent="Tap a gesture to try it";
+})();
+</script>
+</body>
+</html>
